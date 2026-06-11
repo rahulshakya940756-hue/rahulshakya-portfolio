@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Shakya — UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-300: #d0d0d0;
+    --gray-500: #888888;
+    --gray-700: #333333;
+    --border: 1px solid #2a2a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    border-bottom: var(--border);
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gray-500);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--black);
+    background: var(--white);
+    padding: 0.55rem 1.4rem;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--gray-300); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border);
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem;
+    border-right: var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gray-500);
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gray-500);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gray-500);
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gray-300); }
+
+  .btn-secondary {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--white); }
+
+  .hero-right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border);
+  }
+
+  .hero-stat {
+    padding: 2.5rem;
+    border-right: var(--border);
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+  }
+
+  .hero-marquee-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem;
+    overflow: hidden;
+  }
+
+  .marquee-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 1.5rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .skill-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--gray-700);
+    color: var(--gray-500);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover { border-color: var(--white); color: var(--white); }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border);
+  }
+
+  .about-left {
+    padding: 5rem 4rem;
+    border-right: var(--border);
+  }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body {
+    font-size: 0.95rem;
+    color: var(--gray-500);
+    line-height: 1.9;
+    max-width: 420px;
+  }
+
+  .about-right {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .tool-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .tool-name {
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+  }
+
+  .tool-bar-wrap {
+    width: 140px;
+    height: 1px;
+    background: var(--gray-700);
+    position: relative;
+  }
+
+  .tool-bar {
+    position: absolute;
+    top: 0; left: 0;
+    height: 1px;
+    background: var(--white);
+  }
+
+  /* ── WORK ── */
+  .work {
+    border-bottom: var(--border);
+  }
+
+  .work-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 4rem 4rem 3rem;
+    border-bottom: var(--border);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    border-bottom: var(--border);
+    cursor: pointer;
+    aspect-ratio: 4/3;
+  }
+
+  .project-card:nth-child(odd) { border-right: var(--border); }
+
+  .project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.45);
+    transition: filter 0.5s ease, transform 0.6s ease;
+    display: block;
+  }
+
+  .project-card:hover img {
+    filter: grayscale(0%) brightness(0.75);
+    transform: scale(1.04);
+  }
+
+  .project-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    transform: translateY(12px);
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover .project-info { transform: translateY(0); }
+
+  .project-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .project-arrow {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translate(4px, -4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .project-card:hover .project-arrow { opacity: 1; transform: translate(0,0); }
+
+  /* ── PROCESS ── */
+  .process {
+    padding: 6rem 4rem;
+    border-bottom: var(--border);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: var(--border);
+  }
+
+  .process-step {
+    padding: 2.5rem 2rem;
+    border-right: var(--border);
+    position: relative;
+  }
+
+  .process-step:last-child { border-right: none; }
+
+  .step-index {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 1.2rem;
+    line-height: 1;
+  }
+
+  .step-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 50vh;
+  }
+
+  .contact-left {
+    padding: 6rem 4rem;
+    border-right: var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline em {
+    font-style: italic;
+    color: var(--gray-500);
+  }
+
+  .contact-sub {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    line-height: 1.8;
+    max-width: 380px;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-email-link {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gray-700);
+    padding-bottom: 0.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .contact-email-link:hover { border-color: var(--white); }
+
+  .contact-right {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 4rem;
+  }
+
+  .social-link {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: color 0.2s;
+  }
+
+  .social-link::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .social-link:hover { color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gray-500);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 70px; }
+    .hero-left { padding: 3rem 1.5rem; border-right: none; border-bottom: var(--border); }
+    .hero-right { display: none; }
+
+    .about { grid-template-columns: 1fr; }
+    .about-left { padding: 3rem 1.5rem; border-right: none; border-bottom: var(--border); }
+    .about-right { padding: 3rem 1.5rem; }
+
+    .work-header { padding: 2.5rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .project-card:nth-child(odd) { border-right: none; }
+
+    .process { padding: 3rem 1.5rem; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-step:nth-child(even) { border-right: none; }
+
+    .contact { grid-template-columns: 1fr; }
+    .contact-left { padding: 3rem 1.5rem; border-right: none; border-bottom: var(--border); }
+    .contact-right { padding: 3rem 1.5rem; }
+
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Rahul Shakya</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:join.rahulshakya@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">UI/UX Designer — Kathmandu, Nepal</p>
+    <h1 class="hero-headline">
+      Designing<br>
+      <em>experiences</em><br>
+      that work.
+    </h1>
+    <p class="hero-desc">
+      I craft digital products that are clear, purposeful, and grounded in real human behaviour. From wireframe to pixel-perfect — I cover the full design journey.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-secondary">Get in touch →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Years Designing</div>
+      </div>
+    </div>
+    <div class="hero-marquee-wrap">
+      <p class="marquee-label">Tools & Skills</p>
+      <div class="skills-list">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">UI Design</span>
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">Usability Testing</span>
+        <span class="skill-tag">Interaction Design</span>
+        <span class="skill-tag">Web Design</span>
+        <span class="skill-tag">HTML & CSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-header">
+    <div>
+      <p class="section-eyebrow">Selected Projects</p>
+      <h2 class="section-title">The Work</h2>
+    </div>
+    <p style="font-size:0.8rem;color:var(--gray-500);max-width:260px;text-align:right;">
+      Hover any project to see the full-colour experience.
+    </p>
+  </div>
+  <div class="work-grid">
+
+    <div class="project-card">
+      <img src="Bohochi.png" alt="Bohochi — Boho Clothing E-Commerce">
+      <div class="project-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="white" stroke-width="1.2"/></svg>
+      </div>
+      <div class="project-info">
+        <p class="project-category">E-Commerce · Web Design</p>
+        <h3 class="project-name">Bohochi — Boho Clothing</h3>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="MyHealthPrac.png" alt="MyHealthPrac — Health Platform">
+      <div class="project-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="white" stroke-width="1.2"/></svg>
+      </div>
+      <div class="project-info">
+        <p class="project-category">HealthTech · Web Design</p>
+        <h3 class="project-name">MyHealthPrac — Health Hub</h3>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="Redbull.png" alt="Red Bull Nepal — Brand Website">
+      <div class="project-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="white" stroke-width="1.2"/></svg>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Brand · Web Design</p>
+        <h3 class="project-name">Red Bull Nepal</h3>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="xage.png" alt="X-AGE — Electronics E-Commerce">
+      <div class="project-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="white" stroke-width="1.2"/></svg>
+      </div>
+      <div class="project-info">
+        <p class="project-category">E-Commerce · Web Design</p>
+        <h3 class="project-name">X-AGE Electronics</h3>
+      </div>
+    </div>
+
+    <div class="project-card" style="border-right:none; grid-column: 1 / -1; aspect-ratio: 16/6;">
+      <img src="Barmando.png" alt="Barmando — Food & Drinks App" style="object-position: top;">
+      <div class="project-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="white" stroke-width="1.2"/></svg>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Food Delivery · Mobile App</p>
+        <h3 class="project-name">Barmando — Food & Drinks</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <p class="section-eyebrow">About Me</p>
+    <h2 class="section-title">Designer at heart,<br>builder by habit.</h2>
+    <p class="about-body">
+      I'm Rahul Shakya, a UI/UX designer based in Kathmandu, Nepal. I believe great design is invisible — it removes friction, builds trust, and makes people feel capable.
+      <br><br>
+      My work spans across e-commerce, health platforms, brand websites, and mobile apps. I bring both visual craft and systems thinking to every project, bridging the gap between aesthetics and usability.
+    </p>
+  </div>
+  <div class="about-right">
+    <p class="section-eyebrow" style="margin-bottom:2rem;">Proficiency</p>
+    <div class="tool-row">
+      <span class="tool-name">Figma</span>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:92%;"></div></div>
+    </div>
+    <div class="tool-row">
+      <span class="tool-name">UI Design</span>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:90%;"></div></div>
+    </div>
+    <div class="tool-row">
+      <span class="tool-name">Interaction Design</span>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:82%;"></div></div>
+    </div>
+    <div class="tool-row">
+      <span class="tool-name">Usability Testing</span>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:75%;"></div></div>
+    </div>
+    <div class="tool-row">
+      <span class="tool-name">HTML & CSS</span>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:70%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <p class="section-eyebrow">How I Work</p>
+  <h2 class="section-title">The Process</h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-index">01</div>
+      <h3 class="step-title">Discover</h3>
+      <p class="step-desc">I start by understanding the problem deeply — user goals, business constraints, and competitive landscape — before touching any design tool.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-index">02</div>
+      <h3 class="step-title">Define</h3>
+      <p class="step-desc">Wireframes and information architecture lock in structure. Low-fidelity first, always — so we're solving problems, not falling in love with visuals.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-index">03</div>
+      <h3 class="step-title">Design</h3>
+      <p class="step-desc">High-fidelity UI with a defined system: typography, colour, spacing, and components that scale across every screen and state.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-index">04</div>
+      <h3 class="step-title">Test & Deliver</h3>
+      <p class="step-desc">Usability testing reveals what the design gets wrong. I iterate, then hand off clean, annotated files — ready to build from.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <h2 class="contact-headline">
+      Let's make<br>something<br><em>worth using.</em>
+    </h2>
+    <p class="contact-sub">
+      Have a project in mind? I'm open to freelance work, collaborations, and full-time opportunities.
+    </p>
+    <a href="mailto:join.rahulshakya@gmail.com" class="contact-email-link">join.rahulshakya@gmail.com</a>
+  </div>
+  <div class="contact-right">
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/rahul-shakya-b8a25827b/" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
+      <a href="https://dribbble.com/_rahulshakya_" target="_blank" rel="noopener" class="social-link">Dribbble</a>
+      <a href="mailto:join.rahulshakya@gmail.com" class="social-link">Email</a>
+      <a href="Rahul_Shakya_CV.pdf" download="Rahul_Shakya_CV.pdf" class="social-link">Download CV ↓</a>
+    </div>
+    <p style="font-size:0.72rem;color:var(--gray-500);letter-spacing:0.06em;">
+      Available for projects · Kathmandu, Nepal
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">© 2026 Rahul Shakya. All rights reserved.</p>
+  <p class="footer-copy">Designed & Developed by Rahul Shakya</p>
+</footer>
+
+</body>
+</html>
